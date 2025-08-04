@@ -1,6 +1,6 @@
 console.log("Rock Paper Scissors Game Initialized");
 function getComputerChoice(){
-    choice= Math.random() * 2 + 1;
+    choice= Math.random() * 3;
     if (choice < 1) {
         return "rock";
     }
@@ -11,3 +11,4 @@ function getComputerChoice(){
         return "scissors";
     }
 }
+console.log(getComputerChoice());
