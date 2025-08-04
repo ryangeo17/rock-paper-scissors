@@ -49,3 +49,6 @@ function playGame() {
         console.log("The game is a tie!");
     }
 }
+playGame();
+console.log("Game Over. Thanks for playing!");
+console.log("Final Score - You: " + humanScore + ", Computer: " + computerScore);
