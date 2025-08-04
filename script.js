@@ -11,4 +11,8 @@ function getComputerChoice(){
         return "scissors";
     }
 }
-console.log(getComputerChoice());
+function getHumanChoice(){
+    let choice = prompt("Enter rock, paper, or scissors:");
+    choice = choice.toLowerCase();
+    return choice;
+}
