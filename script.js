@@ -33,22 +33,53 @@ function playRound(humanChoice, computerChoice){
         return `You lose! ${computerChoice} beats ${humanChoice}.`;
     }
 }
-function playGame() {
-    for (let i = 0; i < 5; i++) {
-        const humanChoice = getHumanChoice();
-        const computerChoice = getComputerChoice();
-        console.log(`Round ${i + 1}:`);
-        console.log(playRound(humanChoice, computerChoice));
-        console.log(`Score - You: ${humanScore}, Computer: ${computerScore}`);
+div= document.createElement("div");
+document.body.appendChild(div);
+div.textContent = `Current Score - You: ${humanScore}, Computer: ${computerScore}`;
+
+div2= document.createElement("div");
+document.body.appendChild(div2);
+
+div3= document.createElement("div");
+document.body.appendChild(div3);
+
+rock= document.querySelector("#rock");
+rock.addEventListener("click", () => {
+    const computerChoice = getComputerChoice();
+    const humanChoice = "rock";
+    const result = playRound(humanChoice, computerChoice);
+    div2.textContent = result;
+    div.textContent = `Current Score - You: ${humanScore}, Computer: ${computerScore}`;
+    if (humanScore == 5) {
+        div3.textContent = "Congratulations! You reached 5 points first!";
+    } else if (computerScore == 5) {
+        div3.textContent = "Sorry! The computer reached 5 points first!";
     }
-    if (humanScore > computerScore) {
-        console.log("Congratulations! You win the game!");
-    } else if (humanScore < computerScore) {
-        console.log("Sorry! The computer wins the game.");
-    } else {
-        console.log("The game is a tie!");
+});
+paper= document.querySelector("#paper");
+paper.addEventListener("click", () => {
+    const computerChoice = getComputerChoice();
+    const humanChoice = "paper";
+    const result = playRound(humanChoice, computerChoice);
+    div.textContent = `Current Score - You: ${humanScore}, Computer: ${computerScore}`;
+    div2.textContent = result;
+    if (humanScore == 5) {
+        div3.textContent = "Congratulations! You reached 5 points first!";
+    } else if (computerScore == 5) {
+        div3.textContent = "Sorry! The computer reached 5 points first!";
     }
-}
-playGame();
-console.log("Game Over. Thanks for playing!");
-console.log("Final Score - You: " + humanScore + ", Computer: " + computerScore);
+});
+scissors= document.querySelector("#scissors");
+scissors.addEventListener("click", () => {
+    const computerChoice = getComputerChoice();
+    const humanChoice = "scissors";
+    const result = playRound(humanChoice, computerChoice);
+    div.textContent = `Current Score - You: ${humanScore}, Computer: ${computerScore}`;
+    div2.textContent = result;
+    if (humanScore == 5) {
+        div3.textContent = "Congratulations! You reached 5 points first!";
+    } else if (computerScore == 5) {
+        div3.textContent = "Sorry! The computer reached 5 points first!";
+    }
+});
+
